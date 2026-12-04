@@ -212,15 +212,22 @@ USE_TZ = True
 # # Replace with your Cloudinary cloud name
 # MEDIA_URL = 'https://res.cloudinary.com/your-cloud-name/'
 
+STATIC_URL = '/static/'
 
-STATIC_URL = "static/"
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static/')]
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
 
-
-# white noise static file stuff
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles_build', 'static')
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 DEFAULT_FILE_STORAGE = 'storages.backends.filesystem.FileSystemStorage'
 

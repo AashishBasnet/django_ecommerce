@@ -1237,7 +1237,6 @@ var $jscomp$this = this;
   );
 });
 
-//# sourceMappingURL=jarallax.min.js.map
 
 /* Chocolat-1.0.4 */
 /* jQuery plugin for lightbox */
