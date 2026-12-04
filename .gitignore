@@ -6,3 +6,34 @@ __pycache__/
 *.log
 .env
 
+# IDE
+.idea/
+.vscode/
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Database
+db.sqlite3
+
+# Django
+staticfiles/
+media/
+
+# OS files
+.DS_Store
+Thumbs.db
