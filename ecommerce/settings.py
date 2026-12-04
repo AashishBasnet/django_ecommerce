@@ -114,6 +114,20 @@ DATABASE_PASSWORD = os.getenv('DB_PASS')
 #     }
 # }
 
+import os
+import dj_database_url
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default=os.getenv('DATABASE_URL_POOLED'),
+        conn_max_age=600,
+        ssl_require=True
+    )
+}
+
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.postgresql',
@@ -138,16 +152,16 @@ DATABASE_PASSWORD = os.getenv('DB_PASS')
 # }
 
 # ++++++++++++++++++++++++++++
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'railway',
-        'USER': 'postgres',
-        'PASSWORD': 'bucYIFhiWNohGoLaIjpIzvCbUriGRmhz',
-        'HOST': 'junction.proxy.rlwy.net',
-        'PORT': '14588',
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'railway',
+#         'USER': 'postgres',
+#         'PASSWORD': 'bucYIFhiWNohGoLaIjpIzvCbUriGRmhz',
+#         'HOST': 'junction.proxy.rlwy.net',
+#         'PORT': '14588',
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
